@@ -48,6 +48,8 @@ class Settings(BaseSettings):
     umbral_confianza_alta: float | None = Field(default=None, ge=0, le=1)
     umbral_confianza_minima: float | None = Field(default=None, ge=0, le=1)
     umbral_consistencia: float = Field(default=0.6, ge=0, le=1)
+    # Distancia máxima al dataset antes de marcar una foto como "ajena" (detector OOD, distancia coseno 0-2)
+    umbral_ood: float | None = Field(default=None, gt=0, le=2)
 
     # --- Límites de las peticiones ---
     max_imagenes: int = Field(default=10, ge=1, le=30)

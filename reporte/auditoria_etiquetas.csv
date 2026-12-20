@@ -1,0 +1,9 @@
+﻿motivo,conjunto,carpeta_actual,la_red_dice,confianza_red,prob_carpeta_actual,origen_drive
+Probable etiqueta equivocada,test,Chimi,Hoja Normal,0.9982,0.0,Chimi/IMG_20261212_111457_3.jpg
+Dudosa,test,Paceña,Intermedia,0.7365,0.2446,Paceña/IMG_20261208_145758_10.jpg
+Dudosa,val,Paceña,Chimi,0.7022,0.2621,Paceña/IMG_20261208_144857_7.jpg
+Dudosa,test,Intermedia,Chimi,0.5986,0.4014,Intermedia/IMG_20261208_153129_6.jpg
+Dudosa,test,Chimi,Choqueta,0.5817,0.414,Chimi/IMG_20261212_111457_2.jpg
+Dudosa,test,Intermedia,Mediana Normal,0.529,0.4696,Intermedia/IMG_20261207_174302_6.jpg
+Dudosa,test,Intermedia,Hoja Normal,0.5202,0.3971,Intermedia/IMG_20261207_173416_5.jpg
+Dudosa,test,Intermedia,Hoja Normal,0.3793,0.016,Intermedia/IMG_20261207_173416_6.jpg

@@ -16,7 +16,10 @@ from .imagenes import CalidadImagen
 CONCLUSION = {
     CONFIRMADO: "Con esta evidencia, el resultado es confiable.",
     PROBABLE: "Es un resultado probable: conviene repetir las fotos para confirmarlo.",
-    NO_CONCLUYENTE: "No es suficiente para dar un resultado seguro; repite las fotos con buena luz y la hoja centrada.",
+    NO_CONCLUYENTE: (
+        "No es suficiente para dar un resultado seguro; repite las fotos desde arriba, con buena luz y el montón "
+        "de hojas llenando el recuadro."
+    ),
 }
 
 
@@ -35,9 +38,9 @@ def redactar_explicacion(
 
     if v.estado == RECHAZADO:
         return (
-            f"Analicé {fotos} con la red neuronal y no reconozco una hoja de coca: la probabilidad de que no lo sea "
-            f"es de {v.confianza * 100:.1f} %. Coloca una sola hoja dentro del marco, sobre un fondo claro, y "
-            "vuelve a tomar las fotos."
+            f"Analicé {fotos} con la red neuronal y no reconozco hojas de coca: la probabilidad de que no lo sean "
+            f"es de {v.confianza * 100:.1f} %. Coloca el montón de hojas dentro del recuadro, fotografíalo desde "
+            "arriba con buena luz y vuelve a tomar las fotos."
         )
 
     info = catalogo[v.indice]

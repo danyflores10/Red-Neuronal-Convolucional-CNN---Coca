@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class CocaReconocimientoController extends Controller
 {
     /**
-     * Fotos de la misma hoja que se envían en cada análisis (la vista toma 5)
+     * Fotos del mismo montón de coca que se envían en cada análisis (la vista toma 5)
      */
     protected const MAX_FOTOS = 5;
 
@@ -41,7 +41,7 @@ class CocaReconocimientoController extends Controller
     }
 
     /**
-     * Analizar las fotos de la hoja mediante la API de reconocimiento (AJAX)
+     * Analizar las fotos del montón de coca mediante la API de reconocimiento (AJAX)
      */
     public function analizar(Request $request): JsonResponse
     {
@@ -50,7 +50,7 @@ class CocaReconocimientoController extends Controller
             'imagenes.*' => ['bail', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'], // Max 10MB por foto
             'imagen' => ['bail', 'required_without:imagenes', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
         ], [
-            'imagenes.required_without' => 'Toma al menos una foto de la hoja para analizar.',
+            'imagenes.required_without' => 'Toma al menos una foto del montón de coca para analizar.',
             'imagenes.array' => 'Las fotos no llegaron en el formato esperado.',
             'imagenes.max' => 'Puedes enviar como máximo :max fotos por análisis.',
             'imagenes.*.image' => 'Una de las capturas no es una imagen válida.',
@@ -91,7 +91,7 @@ class CocaReconocimientoController extends Controller
 
         return response()->json([
             'success' => false,
-            'message' => $resultado['message'] ?? 'No se pudo analizar la hoja. Intenta nuevamente.',
+            'message' => $resultado['message'] ?? 'No se pudieron analizar las fotos. Intenta nuevamente.',
         ], $codigo);
     }
 

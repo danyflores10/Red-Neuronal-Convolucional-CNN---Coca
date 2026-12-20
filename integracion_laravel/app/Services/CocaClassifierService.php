@@ -39,7 +39,7 @@ class CocaClassifierService
     }
 
     /**
-     * Analizar varias fotos de la misma hoja de coca (análisis combinado; recomendado: 5 fotos)
+     * Analizar varias fotos del mismo montón de hojas de coca (análisis combinado; recomendado: 5 fotos)
      *
      * @param  UploadedFile[]  $imagenes
      */

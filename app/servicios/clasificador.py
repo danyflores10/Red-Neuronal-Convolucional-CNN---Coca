@@ -7,7 +7,7 @@
 - Detector "fuera de distribución" (kNN sobre embeddings de la propia red): mide
   qué tan parecida es cada foto a las imágenes de entrenamiento, para no forzar
   una clase sobre algo que no se parece a nada del dataset.
-- Mapas de atención (Grad-CAM): muestran en qué zonas de la hoja se fijó la red
+- Mapas de atención (Grad-CAM): muestran en qué zonas de la foto (qué hojas del montón) se fijó la red
   para decidir, usando los gradientes de su última capa convolucional.
 
 El preprocesamiento es exactamente el de validación de Ultralytics
@@ -107,9 +107,11 @@ class ClasificadorCoca:
         imgsz: int = 0,
         tta: bool | None = None,
         mapas_atencion: bool = True,
+        umbral_ood: float | None = None,
     ):
         self.ruta_modelo = Path(ruta_modelo)
         self.ruta_ood = Path(ruta_ood) if ruta_ood else None
+        self._umbral_ood_pedido = umbral_ood
         self._device_pedido = device
         self._imgsz_pedido = imgsz
         self._tta_pedido = tta
@@ -213,6 +215,13 @@ class ClasificadorCoca:
                 dimension,
             )
             return None
+        if self._umbral_ood_pedido:
+            log.info(
+                "Detector OOD: umbral %.4f (UMBRAL_OOD del .env) en lugar de %.4f (notebook).",
+                self._umbral_ood_pedido,
+                detector.umbral,
+            )
+            detector.umbral = float(self._umbral_ood_pedido)
         return detector
 
     # ------------------------------------------------------------- inferencia

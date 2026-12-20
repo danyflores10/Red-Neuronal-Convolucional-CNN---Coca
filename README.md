@@ -1,12 +1,15 @@
 # 🌿 API de Reconocimiento de Hoja de Coca — ADEPCOCA
 
 API que reconoce los **tipos de hoja de coca** a partir de fotos con una **red neuronal convolucional propia
-(YOLO26-cls)**, entrenada con el dataset de ADEPCOCA (Roboflow). Es el motor del módulo **Reconocimiento de Coca**
+(YOLO26-cls)**, entrenada con el dataset de ADEPCOCA. Es el motor del módulo **Reconocimiento de Coca**
 de SIS-ADEPCOCA.
 
+**Las fotos son de un montón de hojas visto desde arriba, no de hojas sueltas**: el negociante fotografía su montón
+de coca y la red reconoce de qué tipo es. El dataset está hecho así, y la API pide lo mismo en sus mensajes.
+
 **Es tu propia IA: una red neuronal convolucional (CNN).** Todo el reconocimiento ocurre en este servidor, con la red
-entrenada con tus fotos. Además de clasificar el tipo de hoja, sabe decir *«esto no es una hoja de coca»*, explica su
-resultado en lenguaje natural y muestra **en qué parte de la hoja se fijó**.
+entrenada con tus fotos. Además de clasificar el tipo de hoja, sabe decir *«esto no es hoja de coca»*, explica su
+resultado en lenguaje natural y muestra **en qué parte de la foto se fijó** (qué hojas del montón).
 
 ```
 Navegador (cámara, 5 fotos)
@@ -51,7 +54,8 @@ API COCA/
 │       ├── catalogo.py         Nombres, descripciones y recomendaciones de cada clase
 │       ├── reconocimiento.py   Orquesta todo el análisis
 │       └── capturas.py         Guarda fotos para re-entrenar (opcional)
-├── notebooks/Entrenamiento_CNN_Hoja_Coca_YOLO26.ipynb   ← entrenamiento en Google Colab
+├── notebooks/Entrenamiento_YOLO26_Dataset_Drive_ADEPCOCA.ipynb   ← entrenamiento con el dataset de Google Drive (actual)
+├── notebooks/Entrenamiento_CNN_Hoja_Coca_YOLO26.ipynb   ← entrenamiento con el dataset de Roboflow (versión anterior)
 ├── weights/                    Modelo entrenado (best.pt, model_meta.json, ood_embeddings.npz)
 ├── config/clases.json          Textos de cada clase (se crea solo al iniciar)
 ├── integracion_laravel/        Cambios y guía para SIS-ADEPCOCA
@@ -78,6 +82,42 @@ API COCA/
 7. **Conectar con Laravel**: sigue [`integracion_laravel/LEEME.md`](integracion_laravel/LEEME.md).
 
 ## Entrenamiento en Google Colab
+
+### Con el dataset de Google Drive (recomendado)
+
+Las fotos están en `Mi unidad/DATASET ADEPCOCA/`, con una subcarpeta por tipo de hoja (11 tipos: `Chimi`,
+`Choqueta`, `Comun`, `Especial`, `Hoja Normal`, `Intermedia`, `Machuque`, `Mediana Grande`, `Mediana Normal`,
+`Paceña` y `Segunda`). **La carpeta de cada foto es su etiqueta**: no hay que dibujar cajas.
+
+1. En Colab: **Archivo → Subir notebook** → `notebooks/Entrenamiento_YOLO26_Dataset_Drive_ADEPCOCA.ipynb`.
+2. **Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU A100** (o L4) con **Alta capacidad de RAM**
+   (Colab Pro), y luego **Ejecutar todas** (acepta el acceso a Drive).
+3. Al final se descarga `modelo_coca_api.zip` y queda una copia en `Mi unidad/ADEPCOCA_modelo/`.
+4. Revisa `fotos_danadas.csv`, `conflictos_etiquetas.csv` y `auditoria_etiquetas.csv` (en `Mi unidad/ADEPCOCA_modelo/`):
+   son las fotos que no se pudieron abrir o que probablemente están en la carpeta equivocada. Corrígelas en Drive y
+   vuelve a entrenar.
+
+El notebook agrupa las ráfagas de fotos casi iguales y divide train/val/test por bloques de fotos consecutivas,
+para que la exactitud de prueba no salga inflada. La copia reducida de las fotos se guarda en Drive como caché: si
+Colab se desconecta durante la copia, al ejecutar todo de nuevo se recupera lo ya copiado. Si se desconecta durante
+el entrenamiento, pon `REANUDAR = True` y ejecuta todo de nuevo (sigue desde el último checkpoint guardado en Drive).
+Ultralytics se instala fijo en la versión con la que se probó el notebook completo (8.4.234). Si Google Drive deja de
+entregar fotos, el notebook se detiene con instrucciones en lugar de entrenar con medio dataset; si Drive está lleno,
+avisa y termina igual (el ZIP se descarga desde Colab).
+
+**Informe de resultados** (Parte 2 del notebook), calculado con las fotos de **prueba**, que la red nunca vio al
+entrenar. Queda en `reporte/informe/` del ZIP y en `Mi unidad/ADEPCOCA_modelo/informe_<fecha>/`:
+
+| Sección | Archivos |
+|---|---|
+| 2.1 Matriz de confusión | `2_1_matriz_confusion.png` · `.csv` |
+| 2.2 Curva de exactitud (Accuracy) | `2_2_curva_exactitud.png` · `2_2_y_2_3_curvas_por_epoca.csv` |
+| 2.3 Curva de pérdida (Loss) | `2_3_curva_perdida.png` |
+| 2.4 Métricas de rendimiento (Accuracy, Precision, Recall, F1-Score) | `2_4_metricas_rendimiento.png` · `.csv` |
+| 2.5 Reporte de clasificación (por tipo de hoja) | `2_5_reporte_clasificacion.png` · `.csv` · `2_5_metricas_por_clase.png` |
+| Todo junto | `informe_resultados.html` (se abre en el navegador) · `informe_resultados.xlsx` (Excel) |
+
+### Con el dataset de Roboflow (versión anterior)
 
 1. Abre <https://colab.research.google.com> → **Archivo → Subir notebook** →
    `notebooks/Entrenamiento_CNN_Hoja_Coca_YOLO26.ipynb`.
@@ -106,11 +146,16 @@ Todo queda en la carpeta `reporte/` del ZIP para tu informe.
 
 ### Consejos para un dataset preciso
 
-* **150–300 fotos o más por tipo de hoja**, de hojas distintas (no 50 fotos de la misma hoja).
-* Variedad real: distintas luces, fondos, cámaras y orientaciones.
+* **Cientos de fotos por tipo de hoja, de montones distintos** (no 50 fotos del mismo montón): entre una tanda de
+  fotos y la siguiente, cambia o revuelve las hojas.
+* Fotos **desde arriba y a una altura parecida** a la que usará el negociante: el tamaño de las hojas en la foto
+  ayuda a distinguir los tipos.
+* Variedad real: distintas luces, fondos, cámaras y días. Si cada tipo se fotografía sobre un fondo distinto, la red
+  puede aprender el fondo en vez de las hojas.
 * **Incluye fotos tomadas con la cámara del propio sistema**: es la mejora de precisión más grande.
-* Agrega en Roboflow una clase **`no_es_coca`** con fotos reales de tu entorno (otras hojas de los Yungas, manos,
-  mesas, bolsas): el notebook la completa con más ejemplos y la red rechazará mejor lo que no es coca.
+* Agrega una carpeta **`No es coca`** (en Drive) o una clase **`no_es_coca`** (en Roboflow) con fotos reales de tu
+  entorno (otras hojas de los Yungas, manos, mesas, bolsas, la mesa vacía): el notebook la completa con más ejemplos
+  y la red rechazará mejor lo que no es coca.
 * Clases balanceadas y etiquetas revisadas (los errores de la galería suelen revelar fotos mal etiquetadas).
 * Preprocesamiento en Roboflow: *Auto-Orient* basta; el notebook redimensiona y aumenta los datos.
 
@@ -121,7 +166,7 @@ Todo queda en la carpeta `reporte/` del ZIP para tu informe.
 | GET | `/api/health` | `200` si el modelo está cargado, `503` con el motivo si no (sin clave) |
 | GET | `/api/status` | Estado detallado: modelo, clases, clase de rechazo, umbrales, detector OOD |
 | GET | `/api/clases` | Clases con nombre visible, descripción y recomendación |
-| POST | `/api/analizar` | **Varias fotos de la misma hoja** (campo `imagenes`, recomendado 5) → análisis combinado |
+| POST | `/api/analizar` | **Varias fotos del mismo montón de hojas** (campo `imagenes`, recomendado 5) → análisis combinado |
 | POST | `/api/predecir` | Una sola foto (campo `imagen`), compatible con el `CocaClassifierService` original |
 
 ```bash
@@ -136,13 +181,13 @@ Respuesta (resumida):
   "status": "success",
   "estado": "confirmado",
   "es_hoja_de_coca": true,
-  "mensaje": "Hoja clasificada como «Primera» con 96.4% de confianza (5 de 5 fotos coinciden).",
-  "explicacion": "Analicé las 5 fotos con la red neuronal convolucional. El tipo de hoja más probable es «Primera», con 96.4 % de confianza; la segunda opción, «Segunda», obtuvo 2.1 % (diferencia amplia). 5 de 5 fotos analizadas señalan el mismo tipo. La iluminación fue buena y la nitidez buena. Con esta evidencia, el resultado es confiable.",
-  "clase": "Primera",
+  "mensaje": "Coca clasificada como «Especial» con 96.4% de confianza (5 de 5 fotos coinciden).",
+  "explicacion": "Analicé las 5 fotos con la red neuronal convolucional. El tipo de hoja más probable es «Especial», con 96.4 % de confianza; la segunda opción, «Segunda», obtuvo 2.1 % (diferencia amplia). 5 de 5 fotos analizadas señalan el mismo tipo. La iluminación fue buena y la nitidez buena. Con esta evidencia, el resultado es confiable.",
+  "clase": "Especial",
   "confianza": 0.9641,
-  "probabilidades": { "Primera": 0.9641, "Segunda": 0.0213, "No es hoja de coca": 0.0021 },
+  "probabilidades": { "Especial": 0.9641, "Segunda": 0.0213, "No es hoja de coca": 0.0021 },
   "metricas": { "confianza_modelo": 96.4, "consistencia": 100.0, "similitud_dataset": 78.2, "iluminacion": 100.0, "nitidez": 64.0 },
-  "por_imagen": [ { "indice": 1, "clase": "Primera", "confianza": 0.95, "mapa_atencion": "data:image/jpeg;base64,..." } ],
+  "por_imagen": [ { "indice": 1, "clase": "Especial", "confianza": 0.95, "mapa_atencion": "data:image/jpeg;base64,..." } ],
   "recomendaciones": ["Apta para comercialización premium."],
   "advertencias": [],
   "tiempo_proceso": 1.42
@@ -171,8 +216,8 @@ Los umbrales salen del notebook (`weights/model_meta.json`) y se pueden fijar en
   opción y su diferencia, cuántas fotos coinciden, las fotos descartadas, la calidad de luz y nitidez y los rasgos del
   tipo de hoja (de `config/clases.json`). Se genera localmente a partir de lo que midió la red.
 * **Mapas de atención Grad-CAM** (`por_imagen[].mapa_atencion`): una imagen por foto donde el rojo marca las zonas que
-  más influyeron en la decisión. Si la red mira la hoja (bordes, nervaduras, manchas) y no el fondo, está aprendiendo
-  lo correcto. Se desactivan con `MAPAS_ATENCION=false`.
+  más influyeron en la decisión. Si la red mira las hojas del montón (forma, tamaño, color, manchas) y no el fondo,
+  está aprendiendo lo correcto. Se desactivan con `MAPAS_ATENCION=false`.
 
 ## Configuración (`.env`)
 
@@ -183,6 +228,7 @@ Los umbrales salen del notebook (`weights/model_meta.json`) y se pueden fijar en
 | `DEVICE` | `cpu` | `auto` usa una GPU NVIDIA si existe |
 | `TTA` | del notebook | `true` / `false` |
 | `UMBRAL_CONFIANZA_ALTA` / `_MINIMA` | del notebook | Umbrales del veredicto (0–1) |
+| `UMBRAL_OOD` | del notebook | Distancia máxima al dataset; súbelo si fotos buenas salen «no se parece a las imágenes de entrenamiento» |
 | `MAPAS_ATENCION` | `true` | Mapas Grad-CAM en cada respuesta |
 | `CLASES_RECHAZO` | vacío | Nombre de tu clase «no es coca» si no se llama `no_es_coca`, `otro` o `fondo` |
 | `MAX_IMAGENES` / `MAX_MB_POR_IMAGEN` | `10` / `10` | Límites por petición |
@@ -243,9 +289,10 @@ telemetría en tiempo de ejecución (`YOLO_AUTOINSTALL=false`, `YOLO_OFFLINE=tru
 ## Mejorar la precisión con el tiempo
 
 1. Activa `GUARDAR_CAPTURAS=true`: cada análisis queda en `data/capturas/<fecha>/` con sus fotos y su resultado.
-2. Revisa las fotos (sobre todo las `probable`, `no_concluyente` y `rechazado`), súbelas a Roboflow con la etiqueta
-   correcta (o a `no_es_coca` si no eran hojas).
-3. Genera una nueva versión del dataset, vuelve a ejecutar el notebook y reemplaza `weights/`.
+2. Revisa las fotos (sobre todo las `probable`, `no_concluyente` y `rechazado`) y agrégalas al dataset con su tipo
+   correcto: a la carpeta de ese tipo en Drive (o con esa etiqueta en Roboflow), o a la carpeta `No es coca` (clase
+   `no_es_coca` en Roboflow) si no eran hojas de coca.
+3. Vuelve a ejecutar el notebook (con Roboflow, antes genera una nueva versión del dataset) y reemplaza `weights/`.
 
 ## Solución de problemas
 
@@ -256,6 +303,6 @@ telemetría en tiempo de ejecución (`YOLO_AUTOINSTALL=false`, `YOLO_OFFLINE=tru
 | `model_meta.json no corresponde a best.pt` en el log | Copia los 3 archivos de `weights/` del mismo entrenamiento |
 | «La API ya está encendida» al iniciar | Ya hay una ventana de la API abierta: no hace falta otra, el módulo ya puede usarla |
 | «Otro programa ya usa el puerto 5000» | Cierra ese programa, o cambia `PORT` y también `COCA_API_URL` en Laravel |
-| Rechaza hojas de coca reales | Agrega a Roboflow más fotos de hojas en esas condiciones (luz, fondo, cámara) y re-entrena; si persiste, baja `FRACCION_NO_COCA` en el notebook |
-| Acepta cosas que no son coca | Agrega esas fotos a la clase `no_es_coca` en Roboflow y re-entrena |
+| Rechaza hojas de coca reales | Agrega al dataset más fotos de montones en esas condiciones (luz, fondo, cámara) y re-entrena; si persiste, baja `FRACCION_NO_COCA` en el notebook |
+| Acepta cosas que no son coca | Agrega esas fotos a la carpeta `No es coca` del dataset (o a la clase `no_es_coca` en Roboflow) y re-entrena |
 | Respuestas lentas en CPU | `TTA=false`, `MAPAS_ATENCION=false` o entrena con `yolo26m-cls.pt` / `IMGSZ=224` |

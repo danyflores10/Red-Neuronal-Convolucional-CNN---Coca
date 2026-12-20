@@ -1,7 +1,7 @@
 # Carpeta del modelo entrenado
 
-Aquí van los archivos que genera el notebook de Colab (`notebooks/Entrenamiento_CNN_Hoja_Coca_YOLO26.ipynb`)
-dentro de `modelo_coca_api.zip`:
+Aquí van los archivos que genera el notebook de Colab (`notebooks/Entrenamiento_YOLO26_Dataset_Drive_ADEPCOCA.ipynb`,
+o la versión anterior con Roboflow `notebooks/Entrenamiento_CNN_Hoja_Coca_YOLO26.ipynb`) dentro de `modelo_coca_api.zip`:
 
 | Archivo | Qué es | ¿Obligatorio? |
 |---|---|---|

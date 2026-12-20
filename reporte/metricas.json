@@ -1,4 +1,87 @@
 {
+  "informe_prueba": {
+    "metricas": {
+      "accuracy": 0.9988293139779911,
+      "precision": 0.9988301450840225,
+      "recall": 0.9988630073474741,
+      "f1": 0.9988444479290592,
+      "precision_ponderada": 0.9988342535225284,
+      "recall_ponderado": 0.9988293139779911,
+      "f1_ponderado": 0.9988296724507186,
+      "exactitud_balanceada": 0.9988630073474741,
+      "kappa": 0.9987117184156097,
+      "mcc": 0.9987121401659685
+    },
+    "por_clase": {
+      "Chimi": {
+        "precision": 0.9975308641975309,
+        "recall": 0.9975308641975309,
+        "f1": 0.9975308641975309,
+        "soporte": 405
+      },
+      "Choqueta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 390
+      },
+      "Común": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 399
+      },
+      "Especial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 410
+      },
+      "Hoja Normal": {
+        "precision": 0.9921259842519685,
+        "recall": 1.0,
+        "f1": 0.9960474308300395,
+        "soporte": 378
+      },
+      "Intermedia": {
+        "precision": 0.9974747474747475,
+        "recall": 0.9949622166246851,
+        "f1": 0.9962168978562421,
+        "soporte": 397
+      },
+      "Machuque": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 390
+      },
+      "Mediana Grande": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 400
+      },
+      "Mediana Normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 388
+      },
+      "Paceña": {
+        "precision": 1.0,
+        "recall": 0.995,
+        "f1": 0.9974937343358395,
+        "soporte": 400
+      },
+      "Segunda": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 314
+      }
+    },
+    "fotos": 4271
+  },
   "validacion": {
     "exactitud": 1.0,
     "exactitud_balanceada": 1.0,
@@ -8,48 +91,52 @@
     "f1_ponderado": 1.0,
     "kappa_cohen": 1.0,
     "mcc": 1.0,
-    "log_loss": 0.03302861910941774,
-    "ece": 0.02774091742255471,
+    "log_loss": 0.0020084743159618245,
+    "ece": 0.0018408075937621044,
     "top2": 1.0,
     "top3": 1.0
   },
   "prueba": {
-    "exactitud": 0.9375,
-    "exactitud_balanceada": 0.95,
-    "precision_macro": 0.9833333333333334,
-    "recall_macro": 0.95,
-    "f1_macro": 0.9575757575757576,
-    "f1_ponderado": 0.9299242424242424,
-    "kappa_cohen": 0.9248826291079812,
-    "mcc": 0.9294107321936891,
-    "log_loss": 0.16019060492450482,
-    "ece": 0.06700542941689491,
-    "top2": 0.9375,
-    "top3": 1.0
+    "exactitud": 0.9989268083279674,
+    "exactitud_balanceada": 0.9989577567351846,
+    "precision_macro": 0.9989276329936873,
+    "recall_macro": 0.9989577567351846,
+    "f1_macro": 0.998940743934971,
+    "f1_ponderado": 0.998927136947203,
+    "kappa_cohen": 0.998828846189522,
+    "mcc": 0.9988291977057513,
+    "log_loss": 0.006360490948899116,
+    "ece": 0.0008416619902645973,
+    "top2": 0.9995707233311869,
+    "top3": 0.9995707233311869
   },
   "auc_por_clase": {
+    "Chimi": 0.9996430374897699,
     "Choqueta": 1.0,
-    "Hoja Normal": 1.0,
-    "Pacena": 1.0,
-    "comun": 1.0,
-    "hoja_especial": 1.0,
-    "machuqe": 1.0,
-    "mediana_grande": 1.0,
-    "mediana_normal": 1.0,
-    "no_es_coca": 1.0,
-    "segunda": 1.0
+    "Común": 1.0,
+    "Especial": 1.0,
+    "Hoja Normal": 0.9999888766532075,
+    "Intermedia": 0.9999982269650252,
+    "Machuque": 1.0,
+    "Mediana Grande": 1.0,
+    "Mediana Normal": 1.0,
+    "Paceña": 1.0,
+    "Segunda": 1.0,
+    "no_es_coca": 1.0
   },
   "ap_por_clase": {
+    "Chimi": 0.9985061218348109,
     "Choqueta": 1.0,
-    "Hoja Normal": 1.0,
-    "Pacena": 1.0,
-    "comun": 1.0,
-    "hoja_especial": 1.0,
-    "machuqe": 1.0,
-    "mediana_grande": 1.0,
-    "mediana_normal": 1.0,
-    "no_es_coca": 1.0,
-    "segunda": 1.0
+    "Común": 1.0,
+    "Especial": 1.0,
+    "Hoja Normal": 0.9998714483446863,
+    "Intermedia": 0.9999809654734837,
+    "Machuque": 1.0,
+    "Mediana Grande": 0.9999999999999999,
+    "Mediana Normal": 1.0,
+    "Paceña": 1.0,
+    "Segunda": 1.0,
+    "no_es_coca": 1.0
   },
   "umbrales": {
     "confianza_alta": 0.7,

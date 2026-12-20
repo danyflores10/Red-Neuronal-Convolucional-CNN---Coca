@@ -109,7 +109,7 @@ def medir_calidad(imagen: Image.Image) -> CalidadImagen:
     if contraste < 0.05:
         advertencias.append("Foto sin contraste: revisa que la cámara no esté tapada.")
     if nitidez < 0.02:
-        advertencias.append("Foto borrosa: mantén la cámara quieta y enfoca la hoja.")
+        advertencias.append("Foto borrosa: mantén la cámara quieta y enfoca las hojas.")
 
     return CalidadImagen(
         ancho=imagen.width,

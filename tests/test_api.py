@@ -30,6 +30,17 @@ def test_sin_modelo_la_api_responde_503_con_explicacion(crear_cliente, tmp_path)
         assert r.status_code == 503 and r.json()["codigo"] == "modelo_no_disponible"
 
 
+def test_umbral_ood_del_env_reemplaza_al_del_notebook(tmp_path):
+    import numpy as np
+
+    ruta = tmp_path / "ood_embeddings.npz"
+    np.savez(ruta, embeddings=np.eye(3, dtype=np.float32), k=np.int32(1), umbral=np.float32(0.034))
+    sin_cambio = ClasificadorCoca(tmp_path / "best.pt", ruta_ood=ruta)._cargar_ood(dimension=3)
+    con_env = ClasificadorCoca(tmp_path / "best.pt", ruta_ood=ruta, umbral_ood=0.08)._cargar_ood(dimension=3)
+    assert abs(sin_cambio.umbral - 0.034) < 1e-6
+    assert con_env.umbral == 0.08
+
+
 def test_clases_en_el_formato_que_usa_laravel(crear_cliente):
     with crear_cliente() as cliente:
         datos = cliente.get("/api/clases").json()
@@ -81,9 +92,9 @@ def test_la_red_rechaza_lo_que_no_es_hoja_de_coca(crear_cliente):
     assert (datos["estado"], datos["motivo"], datos["es_hoja_de_coca"]) == ("rechazado", "no_es_coca", False)
     assert datos["clase"] == "No es hoja de coca" and datos["confianza"] > 0.9
     assert not any(f["es_hoja_de_coca"] for f in datos["por_imagen"])
-    assert "no muestran una hoja de coca" in datos["mensaje"]
-    assert "no reconozco una hoja de coca" in datos["explicacion"]
-    assert datos["recomendaciones"] == ["Fotografía una hoja de coca sola y centrada dentro del marco."]
+    assert "no muestran hojas de coca" in datos["mensaje"]
+    assert "no reconozco hojas de coca" in datos["explicacion"]
+    assert datos["recomendaciones"] == ["Fotografía desde arriba un montón de hojas de coca que llene el recuadro."]
 
 
 def test_clase_de_rechazo_con_nombre_personalizado(crear_cliente):

@@ -50,9 +50,9 @@ log = logging.getLogger("api_coca")
 NOMBRE_SERVICIO = "API Reconocimiento de Hoja de Coca - ADEPCOCA"
 MAX_RECOMENDACIONES = 6
 RECOMENDACION_POR_ESTADO = {
-    PROBABLE: "Toma 5 fotos nuevas con luz natural y la hoja centrada para confirmar el resultado.",
-    NO_CONCLUYENTE: "Repite la captura: una sola hoja, centrada, sobre fondo claro, con luz natural y sin sombras.",
-    RECHAZADO: "Fotografía una hoja de coca sola y centrada dentro del marco.",
+    PROBABLE: "Toma 5 fotos nuevas del mismo montón, desde arriba y con luz natural, para confirmar el resultado.",
+    NO_CONCLUYENTE: "Repite la captura: el montón de hojas desde arriba, llenando el recuadro, con luz natural y sin sombras.",
+    RECHAZADO: "Fotografía desde arriba un montón de hojas de coca que llene el recuadro.",
 }
 
 
@@ -87,6 +87,7 @@ class ServicioReconocimiento:
             imgsz=settings.imgsz,
             tta=settings.tta,
             mapas_atencion=settings.mapas_atencion,
+            umbral_ood=settings.umbral_ood,
         )
         self.catalogo = Catalogo([])
         self.rechazo: frozenset[int] = frozenset()

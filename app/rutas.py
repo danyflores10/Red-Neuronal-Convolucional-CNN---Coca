@@ -104,7 +104,7 @@ def clases(request: Request):
 )
 async def predecir(
     request: Request,
-    imagen: UploadFile | None = File(None, description="Foto de la hoja (JPG, PNG o WEBP)"),
+    imagen: UploadFile | None = File(None, description="Foto del montón de hojas de coca, tomada desde arriba (JPG, PNG o WEBP)"),
 ):
     archivos = await _leer_archivos(request, [imagen] if imagen else [], maximo=1)
     return await run_in_threadpool(_servicio(request).analizar, archivos)
@@ -119,7 +119,7 @@ async def predecir(
 )
 async def analizar(
     request: Request,
-    imagenes: list[UploadFile] | None = File(None, description="Fotos de la misma hoja desde distintos ángulos"),
+    imagenes: list[UploadFile] | None = File(None, description="Fotos del mismo montón de hojas de coca, tomadas desde arriba (recomendado 5)"),
     imagenes_php: list[UploadFile] | None = File(None, alias="imagenes[]", include_in_schema=False),
     imagen: list[UploadFile] | None = File(None, include_in_schema=False),
 ):

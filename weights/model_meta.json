@@ -1,22 +1,37 @@
 {
   "proyecto": "ADEPCOCA - Reconocimiento de tipos de hoja de coca",
-  "fecha_entrenamiento": "2026-10-21T15:30:43",
+  "fecha_entrenamiento": "2026-12-13T02:26:44",
   "arquitectura": "YOLO26l-cls",
   "modelo_base": "yolo26l-cls.pt",
-  "imgsz": 320,
+  "imgsz": 384,
   "clases": [
+    "Chimi",
     "Choqueta",
+    "Común",
+    "Especial",
     "Hoja Normal",
-    "Pacena",
-    "comun",
-    "hoja_especial",
-    "machuqe",
-    "mediana_grande",
-    "mediana_normal",
-    "no_es_coca",
-    "segunda"
+    "Intermedia",
+    "Machuque",
+    "Mediana Grande",
+    "Mediana Normal",
+    "Paceña",
+    "Segunda",
+    "no_es_coca"
   ],
-  "num_clases": 10,
+  "num_clases": 12,
+  "tipos_de_hoja": [
+    "Chimi",
+    "Choqueta",
+    "Común",
+    "Especial",
+    "Hoja Normal",
+    "Intermedia",
+    "Machuque",
+    "Mediana Grande",
+    "Mediana Normal",
+    "Paceña",
+    "Segunda"
+  ],
   "clases_rechazo": [
     "no_es_coca"
   ],
@@ -33,11 +48,11 @@
   },
   "ood": {
     "k": 10,
-    "umbral": 0.29055479168891907,
+    "umbral": 0.03399902209639549,
     "percentil": 99,
     "margen": 1.1,
     "dimension": 512,
-    "banco": 154
+    "banco": 6600
   },
   "metricas_validacion": {
     "exactitud": 1.0,
@@ -48,85 +63,266 @@
     "f1_ponderado": 1.0,
     "kappa_cohen": 1.0,
     "mcc": 1.0,
-    "log_loss": 0.03302861910941774,
-    "ece": 0.02774091742255471,
+    "log_loss": 0.0020084743159618245,
+    "ece": 0.0018408075937621044,
     "top2": 1.0,
     "top3": 1.0
   },
   "metricas_test": {
-    "exactitud": 0.9375,
-    "exactitud_balanceada": 0.95,
-    "precision_macro": 0.9833333333333334,
-    "recall_macro": 0.95,
-    "f1_macro": 0.9575757575757576,
-    "f1_ponderado": 0.9299242424242424,
-    "kappa_cohen": 0.9248826291079812,
-    "mcc": 0.9294107321936891,
-    "log_loss": 0.16019060492450482,
-    "ece": 0.06700542941689491,
-    "top2": 0.9375,
-    "top3": 1.0
+    "exactitud": 0.9989268083279674,
+    "exactitud_balanceada": 0.9989577567351846,
+    "precision_macro": 0.9989276329936873,
+    "recall_macro": 0.9989577567351846,
+    "f1_macro": 0.998940743934971,
+    "f1_ponderado": 0.998927136947203,
+    "kappa_cohen": 0.998828846189522,
+    "mcc": 0.9988291977057513,
+    "log_loss": 0.006360490948899116,
+    "ece": 0.0008416619902645973,
+    "top2": 0.9995707233311869,
+    "top3": 0.9995707233311869
+  },
+  "informe_prueba": {
+    "metricas": {
+      "accuracy": 0.9988293139779911,
+      "precision": 0.9988301450840225,
+      "recall": 0.9988630073474741,
+      "f1": 0.9988444479290592,
+      "precision_ponderada": 0.9988342535225284,
+      "recall_ponderado": 0.9988293139779911,
+      "f1_ponderado": 0.9988296724507186,
+      "exactitud_balanceada": 0.9988630073474741,
+      "kappa": 0.9987117184156097,
+      "mcc": 0.9987121401659685
+    },
+    "por_clase": {
+      "Chimi": {
+        "precision": 0.9975308641975309,
+        "recall": 0.9975308641975309,
+        "f1": 0.9975308641975309,
+        "soporte": 405
+      },
+      "Choqueta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 390
+      },
+      "Común": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 399
+      },
+      "Especial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 410
+      },
+      "Hoja Normal": {
+        "precision": 0.9921259842519685,
+        "recall": 1.0,
+        "f1": 0.9960474308300395,
+        "soporte": 378
+      },
+      "Intermedia": {
+        "precision": 0.9974747474747475,
+        "recall": 0.9949622166246851,
+        "f1": 0.9962168978562421,
+        "soporte": 397
+      },
+      "Machuque": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 390
+      },
+      "Mediana Grande": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 400
+      },
+      "Mediana Normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 388
+      },
+      "Paceña": {
+        "precision": 1.0,
+        "recall": 0.995,
+        "f1": 0.9974937343358395,
+        "soporte": 400
+      },
+      "Segunda": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 314
+      }
+    },
+    "fotos": 4271
   },
   "entrenamiento": {
-    "epocas_max": 100,
-    "epocas_entrenadas": 33,
-    "mejor_epoca": 24,
-    "paciencia": 25,
-    "batch": 32,
+    "epocas_max": 60,
+    "epocas_entrenadas": 42,
+    "mejor_epoca": 22,
+    "paciencia": 20,
+    "batch": 64,
     "optimizador": "AdamW",
-    "lr0": 0.000714,
-    "minutos": 3.0
+    "lr0": 0.000625,
+    "minutos_sesion": 45.2,
+    "gpu": "NVIDIA A100-SXM4-40GB"
   },
   "dataset": {
-    "roboflow": {
-      "workspace": "ingeniria-de-sistemas",
-      "proyecto": "ia-hoja-de-coca-u8rgu",
-      "version": 2,
-      "tipo": "object-detection"
+    "google_drive": {
+      "carpeta": "/content/drive/MyDrive/DATASET  ADEPCOCA",
+      "mapeo_clases": {
+        "Chimi": "Chimi",
+        "Choqueta": "Choqueta",
+        "Comun": "Común",
+        "Especial": "Especial",
+        "Hoja Normal": "Hoja Normal",
+        "Intermedia": "Intermedia",
+        "Machuque": "Machuque",
+        "Mediana Grande": "Mediana Grande",
+        "Mediana Normal": "Mediana Normal",
+        "Paceña": "Paceña",
+        "Segunda": "Segunda"
+      },
+      "lado_max": 768
+    },
+    "division": {
+      "metodo": "bloques de fotos consecutivas por sesion",
+      "segundos_sesion": 120,
+      "fotos_por_bloque": 40,
+      "franja_exclusion": 3,
+      "sesiones": {
+        "Chimi": {
+          "fotos": 2498,
+          "días": 1,
+          "sesiones": 8,
+          "bloques": 66
+        },
+        "Choqueta": {
+          "fotos": 2500,
+          "días": 1,
+          "sesiones": 7,
+          "bloques": 66
+        },
+        "Común": {
+          "fotos": 2500,
+          "días": 1,
+          "sesiones": 3,
+          "bloques": 64
+        },
+        "Especial": {
+          "fotos": 2700,
+          "días": 2,
+          "sesiones": 9,
+          "bloques": 71
+        },
+        "Hoja Normal": {
+          "fotos": 2500,
+          "días": 2,
+          "sesiones": 5,
+          "bloques": 64
+        },
+        "Intermedia": {
+          "fotos": 2500,
+          "días": 2,
+          "sesiones": 6,
+          "bloques": 65
+        },
+        "Machuque": {
+          "fotos": 2500,
+          "días": 1,
+          "sesiones": 6,
+          "bloques": 66
+        },
+        "Mediana Grande": {
+          "fotos": 2500,
+          "días": 2,
+          "sesiones": 5,
+          "bloques": 65
+        },
+        "Mediana Normal": {
+          "fotos": 2500,
+          "días": 1,
+          "sesiones": 9,
+          "bloques": 67
+        },
+        "Paceña": {
+          "fotos": 2500,
+          "días": 2,
+          "sesiones": 3,
+          "bloques": 64
+        },
+        "Segunda": {
+          "fotos": 2058,
+          "días": 3,
+          "sesiones": 4,
+          "bloques": 53
+        }
+      }
+    },
+    "calidad": {
+      "conflictos_excluidos": 0,
+      "duplicados_quitados": 504,
+      "danadas": 0,
+      "fotos_a_revisar": 8
     },
     "imagenes": {
       "train": {
-        "Choqueta": 11,
-        "Hoja Normal": 11,
-        "Pacena": 14,
-        "comun": 10,
-        "hoja_especial": 15,
-        "machuqe": 8,
-        "mediana_grande": 26,
-        "mediana_normal": 24,
-        "no_es_coca": 17,
-        "segunda": 35
+        "Chimi": 1626,
+        "Choqueta": 1627,
+        "Común": 1600,
+        "Especial": 1781,
+        "Hoja Normal": 1647,
+        "Intermedia": 1640,
+        "Machuque": 1632,
+        "Mediana Grande": 1645,
+        "Mediana Normal": 1657,
+        "Paceña": 1634,
+        "Segunda": 1319,
+        "no_es_coca": 1619
       },
       "val": {
-        "Choqueta": 1,
-        "Hoja Normal": 1,
-        "Pacena": 7,
-        "comun": 1,
-        "hoja_especial": 4,
-        "machuqe": 1,
-        "mediana_grande": 1,
-        "mediana_normal": 1,
-        "no_es_coca": 2,
-        "segunda": 3
+        "Chimi": 377,
+        "Choqueta": 405,
+        "Común": 401,
+        "Especial": 437,
+        "Hoja Normal": 390,
+        "Intermedia": 394,
+        "Machuque": 391,
+        "Mediana Grande": 365,
+        "Mediana Normal": 374,
+        "Paceña": 379,
+        "Segunda": 344,
+        "no_es_coca": 387
       },
       "test": {
-        "Choqueta": 1,
-        "Hoja Normal": 1,
-        "Pacena": 5,
-        "comun": 1,
-        "hoja_especial": 1,
-        "machuqe": 2,
-        "mediana_grande": 1,
-        "mediana_normal": 1,
-        "no_es_coca": 2,
-        "segunda": 1
+        "Chimi": 405,
+        "Choqueta": 390,
+        "Común": 399,
+        "Especial": 410,
+        "Hoja Normal": 378,
+        "Intermedia": 397,
+        "Machuque": 390,
+        "Mediana Grande": 400,
+        "Mediana Normal": 388,
+        "Paceña": 400,
+        "Segunda": 314,
+        "no_es_coca": 388
       }
     }
   },
-  "ultralytics_version": "8.4.183",
+  "ultralytics_version": "8.4.234",
   "versiones": {
-    "ultralytics": "8.4.183",
-    "torch": "2.11.0+cu130",
-    "python": "3.13.15"
+    "ultralytics": "8.4.234",
+    "torch": "2.14.1+cu130",
+    "python": "3.13.18"
   }
 }

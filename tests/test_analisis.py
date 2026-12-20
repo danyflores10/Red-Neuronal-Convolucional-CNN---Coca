@@ -141,7 +141,7 @@ def test_explicacion_resultado_confirmado():
 def test_explicacion_de_rechazo_y_de_una_sola_foto():
     v = combinar([pred(0.05, 0.05, 0.05, 0.85)], U, NO_COCA)
     texto = redactar_explicacion(v, catalogo(), [calidad()], NO_COCA)
-    assert texto.startswith("Analicé la foto") and "no reconozco una hoja de coca" in texto and "85.0 %" in texto
+    assert texto.startswith("Analicé la foto") and "no reconozco hojas de coca" in texto and "85.0 %" in texto
 
 
 def test_explicacion_menciona_calidad_deficiente():

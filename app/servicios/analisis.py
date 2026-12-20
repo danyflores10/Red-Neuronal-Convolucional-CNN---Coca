@@ -125,23 +125,23 @@ def redactar_mensaje(v: Veredicto, nombre: str) -> str:
         n = len(v.fuera)
         coinciden += f"; {n} foto{'s' if n > 1 else ''} descartada{'s' if n > 1 else ''} por no parecerse a las del entrenamiento"
     mensajes = {
-        "alta_confianza": f"Hoja clasificada como «{nombre}» con {pct} de confianza ({coinciden}).",
+        "alta_confianza": f"Coca clasificada como «{nombre}» con {pct} de confianza ({coinciden}).",
         "confianza_media": f"Probablemente «{nombre}» ({pct} de confianza). Toma nuevas fotos con buena luz para confirmarlo.",
         "fotos_inconsistentes": (
             f"Probablemente «{nombre}» ({pct}), pero las fotos no coinciden entre sí ({coinciden}). "
-            "Repite las fotos con la misma hoja."
+            "Repite las fotos del mismo montón de hojas."
         ),
         "baja_confianza": (
             "No se pudo determinar el tipo de hoja con seguridad. "
-            "Repite las fotos con buena luz, fondo claro y la hoja centrada."
+            "Repite las fotos desde arriba, con buena luz y el montón de hojas llenando el recuadro."
         ),
         "fuera_de_distribucion": (
-            "Las fotos no se parecen a las hojas con las que se entrenó el modelo. "
-            "Verifica que sea una hoja de coca y repite las fotos con buena luz y fondo claro."
+            "Las fotos no se parecen a las de hoja de coca con las que se entrenó el modelo. "
+            "Verifica que sea un montón de hojas de coca y repite las fotos desde arriba, con buena luz."
         ),
         "no_es_coca": (
-            f"La red neuronal indica que las fotos no muestran una hoja de coca ({pct} de probabilidad). "
-            "Coloca una sola hoja dentro del marco y vuelve a intentarlo."
+            f"La red neuronal indica que las fotos no muestran hojas de coca ({pct} de probabilidad). "
+            "Coloca el montón de hojas dentro del recuadro, fotografíalo desde arriba y vuelve a intentarlo."
         ),
     }
     return mensajes.get(v.motivo, f"Resultado: «{nombre}» ({pct}).")

@@ -1,5 +1,10 @@
 # Integración con SIS-ADEPCOCA — módulo «Reconocimiento de Coca»
 
+> **Nota:** SIS-ADEPCOCA ya tiene esta integración aplicada y, después, su vista de Reconocimiento de Coca se
+> rediseñó (con las indicaciones para fotografiar el montón de coca desde arriba). Los dos archivos PHP de este kit
+> están al día con los de SIS, pero `resources/views/pages/coca-reconocimiento/index.blade.php` y `cambios.diff`
+> son los de la primera integración: no los vuelvas a aplicar sobre SIS, porque reemplazarían la vista nueva.
+
 Con estos cambios, la pantalla `/reconocimiento-coca` deja de hacer el análisis «preliminar» en el navegador y envía
 las **5 fotos reales** a la API de tu red neuronal. Luego muestra el resultado oficial: tipo de hoja (o «no es hoja de
 coca»), estado, confianza, la **explicación de la red**, métricas, probabilidades, resultado por foto, **mapas de
@@ -94,14 +99,14 @@ php artisan view:clear
    `{"laravel":"ok","clasificador":"ok", ...}`.
 4. Inicia sesión con un usuario **Negociante** y abre **Reconocimiento de Coca**. Arriba a la derecha debe decir
    **«Red neuronal YOLO26 · IA activa»** (si dice «Servicio de IA no disponible», la API está apagada o sin modelo).
-5. Enciende la cámara, toma las 5 fotos de la misma hoja y pulsa **Analizar 5 fotos**.
+5. Enciende la cámara, toma las 5 fotos del mismo montón de coca, desde arriba, y pulsa **Analizar 5 fotos**.
 
 | Estado que verás | Significado |
 |---|---|
 | **Confirmado** (verde) | Alta confianza y la mayoría de las fotos coinciden |
 | **Probable** (amarillo) | Confianza media o fotos que no coinciden del todo: conviene repetir las fotos |
 | **No concluyente** (gris) | La red no está segura o las fotos no se parecen a las del entrenamiento |
-| **No es hoja de coca** (rojo) | La red neuronal reconoció que en las fotos no hay una hoja de coca (otra cosa, mesa vacía, etc.) |
+| **No es hoja de coca** (rojo) | La red neuronal reconoció que en las fotos no hay hojas de coca (otra cosa, mesa vacía, etc.) |
 
 Debajo del resultado verás la **Explicación de la red neuronal** (el porqué del resultado, en lenguaje natural) y
 **Dónde se fijó la red neuronal**: un mapa por foto con las zonas que más influyeron (en rojo).
@@ -155,7 +160,7 @@ Route::prefix('coca')->middleware('throttle:10,1')->group(function () {
 | «Falta el encabezado X-API-Key o la clave no es válida» | `API_KEY` y `COCA_API_KEY` no coinciden | Pon la misma clave en ambos `.env`, reinicia la API y `php artisan config:clear` |
 | «Tu sesión expiró» | Token CSRF vencido (página abierta mucho tiempo) | Recarga la página |
 | Error 413 en producción | Límite de nginx | `client_max_body_size 20M;` |
-| Casi todo sale «No concluyente» | Las fotos del sistema son muy distintas a las del dataset | Activa `GUARDAR_CAPTURAS=true` en la API, sube esas fotos etiquetadas a Roboflow y vuelve a entrenar |
+| Casi todo sale «No concluyente» | Las fotos del sistema son muy distintas a las del dataset | Activa `GUARDAR_CAPTURAS=true` en la API, agrega esas fotos al dataset con su tipo correcto y vuelve a entrenar (ver «Mejorar la precisión con el tiempo» en el `README.md` de la API) |
 | La vista sigue mostrando «IA próximamente» | Caché de vistas | `php artisan view:clear` y recarga con Ctrl+F5 |
 
 ## Cómo deshacer los cambios
